@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>한웅구 | 교통정책 · 공학박사</title>
+<style>
+  :root {
+    --bg: #f7f9fc;
+    --surface: #ffffff;
+    --surface-soft: #eef3fb;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-subtle: #64748b;
+    --border: rgba(15, 23, 42, 0.08);
+    --accent: #1d4ed8;
+    --accent-2: #0284c7;
+    --accent-soft: rgba(29, 78, 216, 0.10);
+    --hero-grad: linear-gradient(135deg, #eef4ff 0%, #f8fafc 45%, #e0f2fe 100%);
+    --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
+    --radius: 18px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-soft: #1b2742;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-subtle: #94a3b8;
+      --border: rgba(255, 255, 255, 0.09);
+      --accent: #60a5fa;
+      --accent-2: #38bdf8;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --hero-grad: linear-gradient(135deg, #0f172a 0%, #111c36 55%, #0c2340 100%);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding-bottom: calc(40px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Nav */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--surface) 86%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .nav-links {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color .15s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--hero-grad);
+    padding: 48px 0 56px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+  @media (min-width: 820px) {
+    .hero { padding: 72px 0 80px; }
+    .hero-grid { grid-template-columns: 1.25fr 0.85fr; gap: 48px; }
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: clamp(30px, 5vw, 46px);
+    font-weight: 800;
+    line-height: 1.22;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-desc {
+    font-size: 16px;
+    color: var(--text-muted);
+    max-width: 560px;
+    margin-bottom: 28px;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .stat-item {
+    background: color-mix(in srgb, var(--surface) 75%, transparent);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 12px;
+  }
+  .stat-num {
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.2;
+  }
+  .stat-num small { font-size: 14px; font-weight: 700; margin-left: 2px; }
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-subtle);
+    margin-top: 4px;
+  }
+
+  /* Profile Card */
+  .profile-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    padding: 32px 24px;
+    text-align: center;
+  }
+  .monogram {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    margin: 0 auto 16px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    box-shadow: 0 8px 20px rgba(29, 78, 216, 0.25);
+  }
+  .profile-card h2 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .profile-role {
+    font-size: 13px;
+    color: var(--text-subtle);
+    margin-bottom: 18px;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .tag {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+  .profile-foot {
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .profile-foot strong { display: block; color: var(--text); font-size: 14px; }
+
+  /* Sections */
+  section { padding: 56px 0; }
+  section + section { border-top: 1px solid var(--border); }
+  .sec-eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .sec-title {
+    font-size: clamp(24px, 3.6vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+  .sec-sub {
+    color: var(--text-muted);
+    font-size: 15px;
+    margin-bottom: 28px;
+  }
+
+  /* About */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  @media (min-width: 820px) {
+    .about-grid { grid-template-columns: 1.15fr 0.85fr; gap: 36px; }
+  }
+  .about-text p {
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    font-size: 15.5px;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .info-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow-sm);
+  }
+  .info-box .k { font-size: 12px; color: var(--text-subtle); margin-bottom: 2px; }
+  .info-box .v { font-size: 14.5px; font-weight: 700; color: var(--text); }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 22px;
+    border-left: 2px solid var(--accent-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .tl-item {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .tl-item::before {
+    content: "";
+    position: absolute;
+    left: -29px;
+    top: 22px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--bg);
+  }
+  .tl-year {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .tl-title { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+  .tl-desc { font-size: 14px; color: var(--text-muted); }
+
+  /* Cards Grid */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 720px) {
+    .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cards-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .card h3 { font-size: 17px; font-weight: 700; line-height: 1.35; }
+  .card p { font-size: 14px; color: var(--text-muted); }
+  .card-meta {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--text-subtle);
+  }
+
+  /* Poetry / Book Highlight */
+  .book-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 720px) {
+    .book-card { grid-template-columns: 1.4fr 0.6fr; align-items: center; }
+  }
+  .book-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .book-card h3 { font-size: 21px; font-weight: 800; margin-bottom: 8px; }
+  .book-card p { font-size: 14.5px; color: var(--text-muted); margin-bottom: 12px; }
+  .book-meta { font-size: 13px; color: var(--text-subtle); }
+  .book-btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 11px 18px;
+    border-radius: 12px;
+    text-align: center;
+  }
+
+  /* Draft Notice & Action */
+  .draft-bar {
+    margin-top: 28px;
+    background: var(--surface-soft);
+    border: 1px dashed var(--accent);
+    border-radius: 16px;
+    padding: 18px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .draft-bar p { font-size: 13.5px; color: var(--text-muted); }
+  .draft-btn {
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+
+  footer {
+    padding: 28px 0 12px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-subtle);
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand">한웅구 · HUG</a>
+    <div class="nav-links">
+      <a href="#about">소개</a>
+      <a href="#career">경력</a>
+      <a href="#research">연구·논문</a>
+      <a href="#awards">수상</a>
+      <a href="#licenses">자격증</a>
+      <a href="#expertise">전문분야</a>
+      <a href="#education">학력</a>
+      <a href="#poetry">시집</a>
+      <a href="#contact">연락처</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top" class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="badge">🚦 성남시청 교통기획과 교통정책팀장</div>
+      <h1>도시의 길을 열고,<br><span>사람의 이동</span>을 지키다.</h1>
+      <p class="hero-desc">
+        2001년부터 성남시 교통행정과 정책의 현장을 지켜온 교통전문가이자 공학박사.
+        빅데이터·ITS 기반의 지속가능한 도시교통 정책과 교통약자 이동권 연구를 이끌고 있습니다.
+      </p>
+      <div class="stats">
+        <div class="stat-item">
+          <div class="stat-num">25<small>년+</small></div>
+          <div class="stat-label">성남시 교통행정 경력</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">4<small>년 연속</small></div>
+          <div class="stat-label">지속가능 교통도시 대상</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">18<small>편+</small></div>
+          <div class="stat-label">학회지 게재 논문</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="profile-card">
+      <div class="monogram">HUG</div>
+      <h2>한웅구</h2>
+      <p class="profile-role">Transportation Policy Team Lead · Ph.D. in Engineering</p>
+      <div class="tags">
+        <span class="tag">교통정책</span>
+        <span class="tag">지속가능교통</span>
+        <span class="tag">빅데이터·ITS</span>
+        <span class="tag">교통약자 이동권</span>
+        <span class="tag">대중교통</span>
+        <span class="tag">시인 한뜰</span>
+      </div>
+      <div class="profile-foot">
+        <strong>성남시청 교통기획과</strong>
+        교통정책팀장 · KAIA·조달청·IITP 평가위원
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section id="about">
+    <div class="sec-eyebrow">About</div>
+    <h2 class="sec-title">현장에서 답을 찾는 교통정책 전문가</h2>
+    <p class="sec-sub">행정의 실행력과 공학적 연구를 잇는 25년의 기록</p>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          2001년 성남시청에 입사한 이래 교통기획과 교통정책팀장 및 교통전문위원으로 근무하며,
+          시민의 일상과 가장 가까운 도로·대중교통·보행 환경의 개선을 이끌어 왔습니다.
+        </p>
+        <p>
+          첨단 교통약자 보호시스템(음향신호기·어린이 지킴이 서비스)과 기점부 버스정보안내단말기(BIT) 안정화,
+          빅데이터 기반 산업단지 교통개선 등 현장 문제를 데이터와 공학으로 푸는 연구를 지속해 왔습니다.
+        </p>
+        <p>
+          그 결과 성남시는 국토교통부 주관 『지속가능 교통도시 평가』에서
+          2023년부터 2026년까지 4년 연속 대상(국토교통부장관 기관표창)을 수상하는 성과를 거두었습니다.
+        </p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <div class="k">🏛 현직</div>
+          <div class="v">성남시청 교통정책팀장</div>
+        </div>
+        <div class="info-box">
+          <div class="k">🎓 학위</div>
+          <div class="v">공학박사 (교통공학)</div>
+        </div>
+        <div class="info-box">
+          <div class="k">🏆 대표 성과</div>
+          <div class="v">지속가능 교통도시 4연패</div>
+        </div>
+        <div class="info-box">
+          <div class="k">✍️ 필명</div>
+          <div class="v">시인 한뜰</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="career">
+    <div class="sec-eyebrow">Career</div>
+    <h2 class="sec-title">25년의 교통행정과 연구 여정</h2>
+    <p class="sec-sub">성남시 교통정책의 변화와 함께 걸어온 발자취</p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">현재</div>
+        <div class="tl-title">대외 평가·자문 활동</div>
+        <div class="tl-desc">국토교통과학기술진흥원(KAIA) 평가위원 · 조달청 평가위원 · 정보통신기획평가원(IITP) 정보통신·방송 연구개발사업 평가위원 후보단 · 대한교통학회 활동</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2001.07 ~ 현재</div>
+        <div class="tl-title">성남시청 교통기획과 · 교통정책팀장</div>
+        <div class="tl-desc">성남시 교통정책 수립, 대중교통·보행·안전 인프라 개선 및 지속가능 교통도시 정책 총괄</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2010 ~ 2012</div>
+        <div class="tl-title">성남시 교통안전국 교통전문위원 · 교통약자 ITS 연구</div>
+        <div class="tl-desc">시각장애인 음향신호기 고도화 및 어린이 지킴이 인식장치 적정배치·위험도 평가 연구 수행</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2020 ~ 2024</div>
+        <div class="tl-title">데이터 기반 도시교통 및 대중교통 정보 안정화</div>
+        <div class="tl-desc">성남하이테크밸리 빅데이터 교통개선방안 및 기점부 버스정보안내단말기(BIT) 연구 발표</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2023 ~ 2026</div>
+        <div class="tl-title">국토교통부 지속가능 교통도시 평가 4년 연속 대상</div>
+        <div class="tl-desc">인구 30만 이상 단일도시(나 그룹) 부문 4년 연속 대상 수상 및 국토교통부 우수사례 발표</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="sec-eyebrow">Research &amp; Papers</div>
+    <h2 class="sec-title">주요 연구 및 학술 논문</h2>
+    <p class="sec-sub">공학박사 학위논문 및 대한교통학회·한국ITS학회·대한토목학회 게재 논문 18편 (2001~2026)</p>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-top"><span>🎓 2012</span><span>공학박사 학위논문</span></div>
+        <h3>교통약자의 보행안전성 증진을 위한 보행 인식장치의 효율적 배치 방안</h3>
+        <p>An Efficient Deployment Scheme of Recognition Devices to Promote Safe Walking for the Transportation Vulnerable</p>
+        <div class="card-meta">아주대학교 대학원 건설교통공학과 · 한웅구</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span>🅿️ 2026.12</span><span>대한교통학회</span></div>
+        <h3>교통약자 주차면의 통합 배려체계 도입 방안</h3>
+        <div class="card-meta">교통기술과정책 제23권 제4호</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span>📱 2025.12</span><span>대한교통학회</span></div>
+        <h3>모바일 통신데이터를 활용한 판교 제2·3 테크노밸리 종사자 통행행태 분석 및 교통정책 시사점</h3>
+        <div class="card-meta">교통기술과정책 제22권 제4호</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span>🚦 2025.06</span><span>대한교통학회</span></div>
+        <h3>성남시 데이터 기반 교차로 시스템 적용 효과와 시사점</h3>
+        <div class="card-meta">교통기술과정책 제22권 제1호</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span>🚌 2024.04</span><span>대한교통학회</span></div>
+        <h3>기점부 버스정보안내단말기(BIT) 정보제공 안정화에 관한 연구</h3>
+        <p>노선 기점부에서 발생하는 버스 도착정보 오차와 결측을 줄여 시민 체감 대중교통 서비스 신뢰도를 높이는 방안을 제시.</p>
+        <div class="card-meta">교통기술과정책 제21권 제2호 · 한웅구, 이문진</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span>🚶 2024.02</span><span>대한교통학회</span></div>
+        <h3>송현초등학교사거리 보행환경개선사업이 판교로 교통소통에 미치는 영향분석</h3>
+        <div class="card-meta">교통기술과정책 제21권 제1호</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span>⚠️ 2023.04</span><span>대한교통학회</span></div>
+        <h3>교차로내 교통섬이 교통사고에 미치는 영향분석</h3>
+        <div class="card-meta">교통기술과정책 제20권 제2호</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span>🚊 2022.02</span><span>대한교통학회</span></div>
+        <h3>성남도시철도 2호선 트램 개통으로 인한 지역간 효과 분석</h3>
+        <div class="card-meta">교통기술과정책 제19권 제1호</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span>📊 2020.08</span><span>대한교통학회</span></div>
+        <h3>빅데이터 기반 성남하이테크밸리 교통개선방안</h3>
+        <p>산업단지 출퇴근 통행 빅데이터를 분석해 정체 구간과 대중교통 접근성 개선 대안을 도출.</p>
+        <div class="card-meta">교통기술과정책 제17권 제4호 · 한웅구, 박채운</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span>🚸 2020.04</span><span>대한교통학회</span></div>
+        <h3>모란시장사거리 횡단보도 신설 대안별 타당성 검토</h3>
+        <div class="card-meta">교통기술과정책 제17권 제2호</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span>🛣 2020.02</span><span>대한교통학회</span></div>
+        <h3>분당택지개발지구 서현로 주요 교통정체 지점(서당사거리) 교통운영체계 개선</h3>
+        <div class="card-meta">교통기술과정책 제17권 제1호</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span>🏙 2019.08</span><span>대한교통학회</span></div>
+        <h3>판교테크노밸리 종사자 의식조사를 통한 판교테크노밸리 교통문제 해소방안</h3>
+        <p>판교테크노밸리 종사자 설문 및 통행 실태를 바탕으로 출퇴근 혼잡 완화와 대중교통 연계 개선 대안을 제시.</p>
+        <div class="card-meta">교통기술과정책 제16권 제4호 · 한웅구, 김지윤</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span>🚏 2017.02</span><span>대한교통학회</span></div>
+        <h3>야탑역 환승거점정류장 시설개선 사업(성남 광장형 대형승강장 환승센터)</h3>
+        <div class="card-meta">교통기술과정책 제14권 제1호</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span>🛣 2016.02</span><span>대한교통학회</span></div>
+        <h3>서울외곽순환고속도로 고속도로 환승정류장(ex-HUB) 시범사업</h3>
+        <p>고속도로 본선과 시내 대중교통을 직접 연결하는 환승정류장(ex-HUB) 시범사업의 구축 효과와 운영 방안을 분석.</p>
+        <div class="card-meta">교통기술과정책 제13권 제4호 · 문정원, 한웅구</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span>🛡 2012.04</span><span>한국ITS학회</span></div>
+        <h3>지킴이 서비스를 위한 교통약자 인식장치 적정배치 및 위험도 평가에 관한 연구</h3>
+        <p>어린이·교통약자 보호구역의 심리적·사고 위험도를 종합 평가하고 인식장치 적정 배치 기준을 정립(종합위험도 35.2% 감소 확인).</p>
+        <div class="card-meta">한국ITS학회논문지 제11권 제2호 통권40호 · 한웅구 외</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span>🎥 2011.04</span><span>대한교통학회</span></div>
+        <h3>영상검지기를 이용한 좌회전 감응식 신호제어전략 개발</h3>
+        <div class="card-meta">대한교통학회지 제29권 제2호 통권119호</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span>🚦 2010.10</span><span>한국ITS학회</span></div>
+        <h3>첨단 교통약자 보호시스템에 대한 연구</h3>
+        <p>무선 기술을 응용해 시각장애인 접근 시 신호 상태를 자동 음성 안내하고 초등학생 위치 알림을 연계한 시스템 구축 및 평가.</p>
+        <div class="card-meta">한국ITS학회논문지 제9권 제5호 통권31호 · 한웅구 외</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span>🧭 2009.06</span><span>대한교통학회</span></div>
+        <h3>교통약자 이동편의 증진계획의 개선방안 : 성남시를 중심으로</h3>
+        <div class="card-meta">교통기술과정책 제6권 제2호</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top"><span>⏱ 2001.05</span><span>대한토목학회</span></div>
+        <h3>유고지속시간 추정모형식의 개발</h3>
+        <div class="card-meta">대한토목학회논문집 제21권 제3-D호</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="awards">
+    <div class="sec-eyebrow">Awards &amp; Recognitions</div>
+    <h2 class="sec-title">수상 및 성과</h2>
+    <p class="sec-sub">시민 중심 교통정책으로 인정받은 기록</p>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-top"><span>🏆 2023 ~ 2026</span><span>국토교통부</span></div>
+        <h3>지속가능 교통도시 평가 4년 연속 대상</h3>
+        <p>인구 30만 이상 단일도시('나' 그룹) 부문 4년 연속 대상 및 국토교통부장관 기관표창. 2026년 12월 국토부 우수사례 발표.</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><span>🏅 개인 표창</span><span>국토교통부</span></div>
+        <h3>국토교통부장관상 2회 수상</h3>
+        <p>교통행정 및 교통정책 발전에 기여한 공로로 국토교통부장관 표창 2회 수상.</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><span>📖 2026.12</span><span>대한교통학회</span></div>
+        <h3>《교통기술과정책》 학술지 활동</h3>
+        <p>대한교통학회 학술지 저자 및 교통 분야 학술 교류 지속 참여.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="licenses">
+    <div class="sec-eyebrow">Licenses &amp; Certifications</div>
+    <h2 class="sec-title">보유 자격증</h2>
+    <p class="sec-sub">교통공학·현장 실무를 뒷받침하는 국가기술·전문자격</p>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-top"><span>🚦 1998.06.08</span><span>한국산업인력공단</span></div>
+        <h3>교통기사</h3>
+        <p>국가기술자격 · 교통계획 및 교통운영 분야</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><span>🎨 2022.09.08</span><span>한국산업인력공단</span></div>
+        <h3>건축도장기능사</h3>
+        <p>국가기술자격</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><span>🚕 2022.11.16</span><span>한국교통안전공단</span></div>
+        <h3>택시 운전자격증</h3>
+        <p>여객자동차 운수사업 종사자격</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><span>🚚 2022.11.18</span><span>한국교통안전공단</span></div>
+        <h3>화물운송 종사자격증</h3>
+        <p>화물자동차 운수사업 종사자격</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="expertise">
+    <div class="sec-eyebrow">Expertise</div>
+    <h2 class="sec-title">전문 분야</h2>
+    <p class="sec-sub">도시교통 행정과 공학 연구가 만나는 지점</p>
+
+    <div class="cards-grid three">
+      <div class="card">
+        <div class="card-top"><span>🏙</span></div>
+        <h3>지속가능 도시교통</h3>
+        <p>친환경 교통체계 구축, 대중교통·보행 중심 도시교통 정책 기획</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><span>📡</span></div>
+        <h3>지능형교통체계(ITS)</h3>
+        <p>버스정보시스템(BIT) 안정화 및 첨단 교통안전 인프라 구축</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><span>🚸</span></div>
+        <h3>교통약자 이동권</h3>
+        <p>시각장애인·어린이 등 교통약자를 위한 보행 안전·인식 시스템 연구</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="sec-eyebrow">Education</div>
+    <h2 class="sec-title">학력</h2>
+    <p class="sec-sub">도시공학과 교통공학을 아우르는 학문적 기반</p>
+
+    <div class="cards-grid three">
+      <div class="card">
+        <div class="card-top"><span>🎓 2012</span><span>박사</span></div>
+        <h3>교통공학 박사</h3>
+        <p>아주대학교 대학원 건설교통공학과 · 학위논문 《교통약자의 보행안전성 증진을 위한 보행 인식장치의 효율적 배치 방안》</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><span>🎓 2001</span><span>석사</span></div>
+        <h3>교통공학 석사</h3>
+        <p>아주대학교 공학대학원 · 교통공학 전공</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><span>🎓 1996</span><span>학사</span></div>
+        <h3>도시공학 학사</h3>
+        <p>도시계획 및 도시인프라 기초 전공</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="poetry">
+    <div class="sec-eyebrow">Publications · 한뜰</div>
+    <h2 class="sec-title">저술 및 문학 활동</h2>
+    <p class="sec-sub">필명 '한뜰'로 쓰는 시와 동인시집 출판 기록</p>
+
+    <div class="book-card" style="margin-bottom: 16px;">
+      <div>
+        <span class="book-tag">📖 전자책 시집 · 2025.09.06 출간</span>
+        <h3>《사랑, 그 길을 걷다》</h3>
+        <p>
+          도로와 교통을 설계하는 공학자의 시선 너머, 사람과 사랑의 길을 담담한 언어로 풀어낸 단독 시집입니다.
+          필명 '한뜰'로 부크크(Bookk)에서 전자책으로 출간했습니다.
+        </p>
+        <div class="book-meta">저자 한뜰(한웅구) · ISBN 9791112054814 · 부크크</div>
+      </div>
+      <div>
+        <a class="book-btn" href="https://bookk.co.kr/bookStore/68ba3b9b5f6b4387f0a460b8" target="_blank" rel="noopener">부크크에서 시집 보기</a>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-top"><span>📚 동인시집</span><span>새로운사람들 · 2013~2016</span></div>
+        <h3>《희망의 시인세상》 동인시집 1~5집</h3>
+        <p>본명 '한웅구'로 참여한 공동 시집. 1집(2013), 2집(2014), 3집(2015), 4집(2016) 출판사 '새로운사람들' 발간 및 5집 참여.</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><span>✍️ 기고 활동</span><span>매체 연재</span></div>
+        <h3>시(詩) 매체 기고</h3>
+        <p>사회복지뉴스, 만나24, 코리일보 등 여러 매체에 시 작품을 기고하며 독자들과 소통.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="sec-eyebrow">Contact</div>
+    <h2 class="sec-title">소속 및 연락처</h2>
+    <p class="sec-sub">교통정책·학술 연구에 대한 소통을 환영합니다</p>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-top"><span>🏛</span></div>
+        <h3>소속</h3>
+        <p>성남시청 교통기획과</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><span>💼</span></div>
+        <h3>직책</h3>
+        <p>교통정책팀장 (공학박사)</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><span>✉️</span></div>
+        <h3>이메일</h3>
+        <p>huksky7@gmail.com</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><span>✍️</span></div>
+        <h3>필명</h3>
+        <p>시인 한뜰 (단독 시집)</p>
+      </div>
+    </div>
+
+    <div class="draft-bar">
+      <p>추가로 수정하거나 보완하고 싶은 내용이 있으면 언제든 말씀해 주세요.</p>
+      <a class="draft-btn" href="prompt:포트폴리오 페이지를 더 수정하고 싶어요">내용 보완하기</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">© 2026 한웅구 · 교통정책팀장 / 공학박사</div>
+</footer>
+
+</body>
+</html>
